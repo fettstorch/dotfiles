@@ -1,0 +1,59 @@
+{
+  description = "Julian's macOS system flake";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    home-manager.url = "github:nix-community/home-manager/master";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  outputs = inputs@{ self, nix-darwin, nixpkgs, home-manager }:
+  let
+    configuration = { pkgs, ... }: {
+      environment.systemPackages = [
+        pkgs.vim
+        pkgs.git
+        pkgs.gh
+      ];
+
+      # Determinate Nix manages the daemon itself.
+      nix.enable = false;
+
+      # Set Git commit hash for darwin-version.
+      system.configurationRevision = self.rev or self.dirtyRev or null;
+
+      # Used for backwards compatibility, please read the changelog before changing.
+      # $ darwin-rebuild changelog
+      system.stateVersion = 6;
+
+      # The platform the configuration will be used on.
+      nixpkgs.hostPlatform = "aarch64-darwin";
+
+      # Enable sudo with Touch ID
+      security.pam.services.sudo_local.touchIdAuth = true;
+
+      users.users.julian = {
+        name = "julian";
+        home = "/Users/julian";
+      };
+    };
+  in
+  {
+    darwinConfigurations."Julians-MacBook-Pro" = nix-darwin.lib.darwinSystem {
+      modules = [
+        configuration
+        home-manager.darwinModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.users.julian = { pkgs, ... }: {
+            home.stateVersion = "24.11";
+            programs.home-manager.enable = true;
+          };
+        }
+      ];
+    };
+  };
+}
