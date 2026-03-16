@@ -15,7 +15,6 @@ Restart your terminal when done.
 ### 2. Clone this repo
 
 ```bash
-mkdir -p ~/Developer
 nix run nixpkgs#git -- clone https://github.com/julian/dotfiles.git ~/dotfiles
 ```
 
