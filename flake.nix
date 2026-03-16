@@ -17,6 +17,9 @@
         pkgs.git
         pkgs.gh
         pkgs.autojump
+        pkgs.bun
+        pkgs.nodejs
+        pkgs.nodePackages."@antfu/ni"
       ];
 
       # Determinate Nix manages the daemon itself.
