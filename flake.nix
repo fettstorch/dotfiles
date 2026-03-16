@@ -66,6 +66,7 @@
             home.file.".promptrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/promptrc";
             home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/vimrc";
             home.file.".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/ghostty";
+            home.file.".config/karabiner/karabiner.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/karabiner/karabiner.json";
             home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
           };
         }
