@@ -56,8 +56,12 @@
             home.stateVersion = "24.11";
             programs.home-manager.enable = true;
 
+            home.file.".hushlogin".text = "";
             home.file.".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/zshrc";
             home.file.".promptrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/promptrc";
+            home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/vimrc";
+            home.file.".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/ghostty";
+            home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
           };
         }
       ];

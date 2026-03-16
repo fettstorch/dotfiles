@@ -1,0 +1,13 @@
+# theme
+font-family = mononoki
+font-thicken = true
+theme = Catppuccin Frappe
+
+# window
+window-padding-y = 16
+macos-titlebar-style = "hidden"
+
+# window/background/focus
+background-opacity = 0.85
+background-blur-radius = 20
+unfocused-split-opacity = 0.3
