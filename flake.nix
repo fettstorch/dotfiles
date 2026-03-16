@@ -16,6 +16,7 @@
         pkgs.vim
         pkgs.git
         pkgs.gh
+        pkgs.autojump
       ];
 
       # Determinate Nix manages the daemon itself.
@@ -48,9 +49,12 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.julian = { pkgs, ... }: {
+          home-manager.users.julian = { pkgs, config, ... }: {
             home.stateVersion = "24.11";
             programs.home-manager.enable = true;
+
+            home.file.".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/zshrc";
+            home.file.".promptrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/promptrc";
           };
         }
       ];
