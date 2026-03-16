@@ -1,11 +1,15 @@
 # sources
-source .promptrc
+source ~/.promptrc
 [ -f /run/current-system/sw/share/zsh/site-functions/autojump.zsh ] && source /run/current-system/sw/share/zsh/site-functions/autojump.zsh
 
 # aliases
 alias lsl='ls -l'
 alias nixr='sudo darwin-rebuild switch --flake ~/dotfiles#Julians-MacBook-Pro'
 alias gs='git status -s'
+alias ..='cd ..'
+
+# machine-local secrets (not tracked in git)
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # claude code - lives in .local/bin
 export PATH="$HOME/.local/bin:$PATH"
