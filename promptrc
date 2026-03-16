@@ -1,53 +1,46 @@
-# Simple zsh prompt configuration
-# Currently both compatible with both macOS and Linux
-# Features: 
-# - Timestamp [HH:MM:SS]
-# - Smart path display that shows:
-#   * Just '~' in home directory
-#   * Project root + relative path in git repos
-#   * Just the current directory name elsewhere (e.g. 'Documents' instead of '/Users/urName/Documents')
-# - Git branch/tag info
+# Powerline-style zsh prompt
+# Requires a Nerd Font (e.g. mononoki Nerd Font)
+# Features:
+# - Green segment for git branch
+# - Blue segment for directory
+# - Rounded left cap on the leftmost segment
+# - Arrow transitions between segments
+# - Closing arrow after dir segment
 
-# Enable command substitution in prompt
-# This allows us to use expressions in the prompt
 setopt PROMPT_SUBST
-
-# Remove the % symbol that appears at partial lines
-# By default, zsh displays a special symbol (typically '%') at the end of any line that doesn't end with a newline.
 PROMPT_EOL_MARK=''
 
-# comment this in to add a timestamp
-#TIMESTAMP="%F{yellow}[%*]%f"
-DIR_COLOR="%F{blue}"
+# Powerline characters
+PL_ROUND_LEFT=$'\ue0b6'   # left rounded cap
+PL_ARROW=$'\ue0b0'        # right-pointing filled arrow
 
-# Returns: 
-# - '~' if in home directory
-# - full path from project root if in git repo
-# - just current directory name otherwise
-path_display() {
-    if [[ $PWD == $HOME ]]; then
-        echo "${DIR_COLOR}~%f"
-    elif git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-        local repo_root=$(git rev-parse --show-toplevel 2>/dev/null)
-        echo "${DIR_COLOR}$(basename "$repo_root")${PWD#$repo_root}%f"
-    else
-        echo "${DIR_COLOR}%1d%f"
-    fi
-}
-
-# Function to get and format the current git branch or tag
-# Returns: newline followed by branch/tag name in cyan if in a git repository
 git_prompt() {
     local branch
     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git describe --tags --exact-match 2>/dev/null)
-    if [[ -n $branch ]]; then
-        echo " %F{cyan}${branch}%f"
+    [[ -z $branch ]] && return
+    echo "%F{green}${PL_ROUND_LEFT}%K{green}%F{black} ${branch} "
+}
+
+path_display() {
+    local dir in_git
+    in_git=$(git rev-parse --is-inside-work-tree 2>/dev/null)
+
+    if [[ $PWD == $HOME ]]; then
+        dir="~"
+    elif [[ -n $in_git ]]; then
+        local repo_root=$(git rev-parse --show-toplevel 2>/dev/null)
+        dir="$(basename "$repo_root")${PWD#$repo_root}"
+    else
+        dir="%1d"
+    fi
+
+    if [[ -n $in_git ]]; then
+        # transition arrow green→blue, then dir, then closing arrow
+        echo "%F{green}%K{blue}${PL_ARROW}%F{#ffffff} ${dir} %f%F{blue}%k${PL_ARROW}%f"
+    else
+        # no git segment — left rounded cap in blue, then dir, then closing arrow
+        echo "%F{blue}${PL_ROUND_LEFT}%K{blue}%F{#ffffff} ${dir} %f%F{blue}%k${PL_ARROW}%f"
     fi
 }
 
-# Prompt structure (PS1):
-# - Time [HH:MM:SS] in yellow
-# - Path display
-# - Git branch name in cyan (if in a repo)
-# - Bold arrow symbol
-PS1='${TIMESTAMP}$(git_prompt) $(path_display) %B➜%b '
+PS1='$(git_prompt)$(path_display) '

@@ -20,10 +20,15 @@
         pkgs.bun
         pkgs.nodejs
         pkgs.nodePackages."@antfu/ni"
+        pkgs.tree
       ];
 
       # Determinate Nix manages the daemon itself.
       nix.enable = false;
+
+      fonts.packages = [
+        pkgs.nerd-fonts.mononoki
+      ];
 
       # Set Git commit hash for darwin-version.
       system.configurationRevision = self.rev or self.dirtyRev or null;
