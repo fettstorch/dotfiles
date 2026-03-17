@@ -43,6 +43,11 @@
       # Enable sudo with Touch ID
       security.pam.services.sudo_local.touchIdAuth = true;
 
+      services.yabai.enable = true;
+      services.skhd.enable = true;
+
+      system.primaryUser = "julian";
+
       users.users.julian = {
         name = "julian";
         home = "/Users/julian";
@@ -68,6 +73,8 @@
             home.file.".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/ghostty";
             home.file.".config/karabiner/karabiner.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/karabiner/karabiner.json";
             home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
+            home.file.".config/yabai/yabairc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/yabairc";
+            home.file.".config/skhd/skhdrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/skhd/skhdrc";
           };
         }
       ];

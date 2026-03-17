@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+
+# layout
+yabai -m config layout bsp
+
+# window gaps
+yabai -m config window_gap        10
+yabai -m config top_padding       10
+yabai -m config bottom_padding    10
+yabai -m config left_padding      10
+yabai -m config right_padding     10
+
+# mouse
+yabai -m config mouse_follows_focus off
+yabai -m config focus_follows_mouse off
+
+# floating windows keep their shadow
+yabai -m config window_shadow float
+
+# apps to exclude from yabai management
+yabai -m rule --add app="OrbStack"     manage=off grid=6:6:1:1:4:4
+yabai -m rule --add app="Slack"        manage=off grid=6:6:1:1:4:4
+yabai -m rule --add app="Calculator"   manage=off grid=6:6:2:1:2:4
+yabai -m rule --add app="Music"        manage=off grid=6:6:1:1:4:4
+yabai -m rule --add app="IntelliJ IDEA" manage=off grid=6:6:1:1:4:4

@@ -1,0 +1,17 @@
+# Navigate windows
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# Move windows — fall through to next display when at edge
+shift + alt - h : yabai -m window --warp west 2>/dev/null || (yabai -m window --display west && yabai -m display --focus west)
+shift + alt - j : yabai -m window --warp south 2>/dev/null || (yabai -m window --display south && yabai -m display --focus south)
+shift + alt - k : yabai -m window --warp north 2>/dev/null || (yabai -m window --display north && yabai -m display --focus north)
+shift + alt - l : yabai -m window --warp east 2>/dev/null || (yabai -m window --display east && yabai -m display --focus east)
+
+# Toggle yabai management for current window (centers when floating)
+shift + alt - f : yabai -m window --toggle float && yabai -m window --grid 6:6:1:1:4:4
+
+# Maximize
+alt + cmd - return : yabai -m window --toggle zoom-fullscreen

@@ -11,6 +11,7 @@ alias nixr='sudo darwin-rebuild switch --flake ~/dotfiles#Julians-MacBook-Pro'
 alias gs='git status -s'
 alias ..='cd ..'
 alias tre='tree -C --gitignore --dirsfirst'
+alias yabair='launchctl stop org.nixos.yabai && launchctl start org.nixos.yabai'
 
 # machine-local secrets (not tracked in git)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
