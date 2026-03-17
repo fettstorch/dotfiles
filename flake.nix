@@ -21,6 +21,7 @@
         pkgs.nodejs
         pkgs.nodePackages."@antfu/ni"
         pkgs.tree
+        pkgs.google-cloud-sdk
       ];
 
       # Determinate Nix manages the daemon itself.
