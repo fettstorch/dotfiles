@@ -13,6 +13,8 @@ alias ..='cd ..'
 alias tre='tree -C --gitignore --dirsfirst'
 alias yabair='launchctl stop org.nixos.yabai && launchctl start org.nixos.yabai'
 
+eval "$(rbenv init - zsh)"
+
 # machine-local secrets (not tracked in git)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 

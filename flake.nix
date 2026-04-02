@@ -21,6 +21,8 @@
         pkgs.nodejs
         pkgs.nodePackages."@antfu/ni"
         pkgs.tree
+        pkgs.rbenv
+        pkgs.supabase-cli
         pkgs.google-cloud-sdk
       ];
 
