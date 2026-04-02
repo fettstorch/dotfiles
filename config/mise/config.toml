@@ -1,0 +1,6 @@
+[tools]
+bun = "latest"
+gcloud = "latest"
+gh = "latest"
+node = "lts"
+supabase = "latest"
