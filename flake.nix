@@ -15,15 +15,12 @@
       environment.systemPackages = [
         pkgs.vim
         pkgs.git
-        pkgs.gh
+
         pkgs.autojump
-        pkgs.bun
-        pkgs.nodejs
-        pkgs.nodePackages."@antfu/ni"
         pkgs.tree
-        pkgs.rbenv
-        pkgs.supabase-cli
-        pkgs.google-cloud-sdk
+
+
+        pkgs.mise
       ];
 
       # Determinate Nix manages the daemon itself.
@@ -65,7 +62,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.julian = { pkgs, config, ... }: {
+          home-manager.users.julian = { pkgs, config, lib, ... }: {
             home.stateVersion = "24.11";
             programs.home-manager.enable = true;
 
@@ -78,6 +75,11 @@
             home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
             home.file.".config/yabai/yabairc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/yabairc";
             home.file.".config/skhd/skhdrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/skhd/skhdrc";
+            home.file.".config/mise/config.toml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/mise/config.toml";
+
+            home.activation.miseInstall = lib.hm.dag.entryAfter ["writeBoundary"] ''
+              ${pkgs.mise}/bin/mise install
+            '';
           };
         }
       ];
