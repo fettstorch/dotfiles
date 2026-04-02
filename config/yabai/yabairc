@@ -29,3 +29,5 @@ yabai -m rule --add app="Music"        manage=off grid=6:6:1:1:4:4
 yabai -m rule --add app="IntelliJ IDEA" manage=off grid=6:6:1:1:4:4
 yabai -m rule --add app="^Arc$" title="^Space [0-9]+$" manage=off grid=6:6:1:1:4:4
 yabai -m rule --add app="System Settings" manage=off grid=6:6:1:1:4:4
+yabai -m rule --add app="Finder" manage=off grid=6:6:1:1:4:4
+yabai -m rule --add app="Audacity" manage=off grid=6:6:1:1:4:4
