@@ -18,3 +18,9 @@ nmap <C-t> :tabnew<CR>
 "switching tabs easily
 nmap <C-n> :tabn<CR>
 nmap <C-b> :tabp<CR>
+"open current file with system default app
+nmap <F10> :silent !open %<CR>:redraw!<CR>
+imap <F10> <Esc>:w<CR>:silent !open %<CR>:redraw!<CR>
+"run current file with bun
+nmap <F12> :!bun %<CR>
+imap <F12> <Esc>:w<CR>:!bun %<CR>

@@ -18,6 +18,7 @@
 
         pkgs.autojump
         pkgs.tree
+        pkgs.bat
 
 
         pkgs.mise
