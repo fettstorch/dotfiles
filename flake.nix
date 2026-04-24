@@ -19,6 +19,8 @@
         pkgs.autojump
         pkgs.tree
         pkgs.bat
+        pkgs.htop
+        pkgs.ngrok
 
 
         pkgs.mise
@@ -40,6 +42,10 @@
 
       # The platform the configuration will be used on.
       nixpkgs.hostPlatform = "aarch64-darwin";
+
+      nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs.lib.getName pkg) [
+        "ngrok"
+      ];
 
       # Enable sudo with Touch ID
       security.pam.services.sudo_local.touchIdAuth = true;
