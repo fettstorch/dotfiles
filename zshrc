@@ -2,6 +2,9 @@
 source ~/.promptrc
 [ -f /run/current-system/sw/share/zsh/site-functions/autojump.zsh ] && source /run/current-system/sw/share/zsh/site-functions/autojump.zsh
 
+export EDITOR=vim
+export VISUAL=vim
+
 export CLICOLOR=1
 export LSCOLORS=exfxcxdxbxegedabagacad
 
