@@ -47,6 +47,14 @@
         "ngrok"
       ];
 
+      # Make mise shims visible to GUI apps (e.g. Android Studio's Run button),
+      # which inherit PATH from launchd rather than the shell. launchd has no additive
+      # PATH, so this mirrors the shell base + prepends the mise shims. Takes effect
+      # after a reboot.
+      system.activationScripts.postActivation.text = ''
+        launchctl config user path "/Users/julian/.local/share/mise/shims:/opt/homebrew/bin:/run/current-system/sw/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin"
+      '';
+
       # Enable sudo with Touch ID
       security.pam.services.sudo_local.touchIdAuth = true;
 
