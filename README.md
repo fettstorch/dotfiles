@@ -75,6 +75,7 @@ macOS system configuration using [Determinate Nix](https://determinate.systems),
 | `alt + h/j/k/l` | Focus window (falls through to next display at edge) |
 | `shift + alt + h/j/k/l` | Swap/move window (falls through to next display at edge) |
 | `ctrl + shift + h/l` | Move window to previous/next virtual desktop |
+| `ctrl + alt + h/l` | Focus previous/next virtual desktop |
 | `ctrl + mouse back/forward` | Focus previous/next virtual desktop |
 | `alt + cmd + h/j/k/l` | Resize window |
 | `shift + alt + f` | Toggle float (centers window) |

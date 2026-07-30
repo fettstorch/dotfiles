@@ -11,7 +11,7 @@
                                     "key_code": "h",
                                     "modifiers": {
                                         "mandatory": ["control"],
-                                        "optional": ["caps_lock", "command", "option"]
+                                        "optional": ["caps_lock", "command"]
                                     }
                                 },
                                 "to": [{ "key_code": "left_arrow" }],
@@ -44,7 +44,7 @@
                                     "key_code": "l",
                                     "modifiers": {
                                         "mandatory": ["control"],
-                                        "optional": ["caps_lock", "command", "option"]
+                                        "optional": ["caps_lock", "command"]
                                     }
                                 },
                                 "to": [{ "key_code": "right_arrow" }],

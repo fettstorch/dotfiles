@@ -14,6 +14,10 @@ shift + alt - l : yabai -m window --swap east 2>/dev/null || (yabai -m window --
 ctrl + shift - h : yabai -m window --space prev
 ctrl + shift - l : yabai -m window --space next
 
+# Focus virtual desktops on the focused window's display
+ctrl + alt - h : /bin/sh "$HOME/.config/yabai/focus-space.sh" prev
+ctrl + alt - l : /bin/sh "$HOME/.config/yabai/focus-space.sh" next
+
 # Resize windows
 alt + cmd - h : yabai -m window --resize left:-40:0 2>/dev/null || yabai -m window --resize right:-40:0
 alt + cmd - l : yabai -m window --resize right:40:0 2>/dev/null || yabai -m window --resize left:40:0
