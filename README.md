@@ -134,6 +134,24 @@ nixr
 # expands to: sudo darwin-rebuild switch --flake ~/dotfiles#Julians-MacBook-Pro
 ```
 
+### Update managed packages
+
+To update the Nix packages pinned in `flake.lock`, refresh the flake inputs and
+then rebuild:
+
+```bash
+cd ~/dotfiles
+nix flake update
+nixr
+```
+
+To update the tools installed by mise (including entries pinned to `latest`),
+run:
+
+```bash
+mise upgrade
+```
+
 ## Adding packages
 
 Add packages to `environment.systemPackages` in `flake.nix`, then run `nixr`.
