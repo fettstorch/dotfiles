@@ -10,6 +10,10 @@ shift + alt - j : yabai -m window --swap south 2>/dev/null || (yabai -m window -
 shift + alt - k : yabai -m window --swap north 2>/dev/null || (yabai -m window --display north && yabai -m display --focus north)
 shift + alt - l : yabai -m window --swap east 2>/dev/null || (yabai -m window --display east && yabai -m display --focus east)
 
+# Move windows between virtual desktops
+ctrl + shift - h : yabai -m window --space prev
+ctrl + shift - l : yabai -m window --space next
+
 # Resize windows
 alt + cmd - h : yabai -m window --resize left:-40:0 2>/dev/null || yabai -m window --resize right:-40:0
 alt + cmd - l : yabai -m window --resize right:40:0 2>/dev/null || yabai -m window --resize left:40:0
