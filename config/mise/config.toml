@@ -2,6 +2,7 @@
 bun = "latest"
 gcloud = "latest"
 gh = "latest"
+"github:can1357/oh-my-pi" = "latest"
 node = "lts"
 python = "3.11"
 supabase = "latest"
