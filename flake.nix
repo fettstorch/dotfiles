@@ -22,6 +22,8 @@
         pkgs.htop
         pkgs.ngrok
 
+        # Official signed and notarized macOS bundle, repackaged by nixpkgs.
+        pkgs.ghostty-bin
 
         pkgs.mise
       ];
