@@ -4,7 +4,7 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "hold ctrl+tab and press h/l to switch virtual desktops",
+                        "description": "ctrl+tab layer for focusing Spaces and moving windows",
                         "manipulators": [
                             {
                                 "from": {
@@ -27,6 +27,31 @@
                                     {
                                         "key_code": "tab",
                                         "modifiers": ["left_control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "tab",
+                                    "modifiers": {
+                                        "mandatory": ["control", "shift"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "key_up_value": false,
+                                            "name": "ctrl_tab_desktop_layer",
+                                            "value": true
+                                        }
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": ["left_control", "left_shift"]
                                     }
                                 ],
                                 "type": "basic"
@@ -66,18 +91,54 @@
                                 },
                                 "to": [{ "key_code": "f19" }],
                                 "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "ctrl_tab_desktop_layer",
+                                        "type": "variable_if",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": ["control", "shift"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [{ "key_code": "f16" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "ctrl_tab_desktop_layer",
+                                        "type": "variable_if",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": ["control", "shift"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [{ "key_code": "f17" }],
+                                "type": "basic"
                             }
                         ]
                     },
                     {
-                        "description": "ctrl+hjkl to arrow keys",
+                        "description": "ctrl+hjkl to arrow keys while preserving navigation modifiers",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "h",
                                     "modifiers": {
                                         "mandatory": ["control"],
-                                        "optional": ["caps_lock", "command", "option"]
+                                        "optional": ["caps_lock", "command", "option", "shift"]
                                     }
                                 },
                                 "to": [{ "key_code": "left_arrow" }],
@@ -110,7 +171,7 @@
                                     "key_code": "l",
                                     "modifiers": {
                                         "mandatory": ["control"],
-                                        "optional": ["caps_lock", "command", "option"]
+                                        "optional": ["caps_lock", "command", "option", "shift"]
                                     }
                                 },
                                 "to": [{ "key_code": "right_arrow" }],

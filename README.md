@@ -30,7 +30,8 @@ floating and are given sensible default positions.
 
 HJKL is the shared directional vocabulary:
 
-- Karabiner maps `ctrl + h/j/k/l` to arrow keys across macOS.
+- Karabiner maps `ctrl + h/j/k/l` to arrow keys across macOS while preserving
+  modifiers such as Shift and Option for text selection.
 - skhd uses HJKL to focus, move, and resize yabai-managed windows.
 - Vim uses `ctrl + h/j/k/l` to move between editor splits.
 - Space navigation is scoped to the display containing the focused window.
@@ -43,8 +44,8 @@ HJKL is the shared directional vocabulary:
 | `ctrl + h/j/k/l` | Send left/down/up/right arrow keys globally |
 | `alt + h/j/k/l` | Focus a window, falling through to the next display at an edge |
 | `shift + alt + h/j/k/l` | Swap/move a window, falling through to the next display at an edge |
-| `ctrl + shift + alt + h/l` | Move a window to the previous/next Space |
 | Hold `ctrl + tab`, then press `h/l` | Focus the previous/next Space on the active display |
+| Hold `ctrl + tab`, then press `shift + h/l` | Move the window to the previous/next Space |
 | `ctrl + mouse back/forward` | Focus the previous/next Space |
 | `alt + cmd + h/j/k/l` | Resize a window |
 | `shift + alt + f` | Toggle floating mode and center the window |
