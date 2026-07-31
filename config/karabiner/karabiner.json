@@ -4,6 +4,72 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "hold ctrl+tab and press h/l to switch virtual desktops",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "tab",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {
+                                            "key_up_value": false,
+                                            "name": "ctrl_tab_desktop_layer",
+                                            "value": true
+                                        }
+                                    }
+                                ],
+                                "to_if_alone": [
+                                    {
+                                        "key_code": "tab",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "ctrl_tab_desktop_layer",
+                                        "type": "variable_if",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "h",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [{ "key_code": "f18" }],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "name": "ctrl_tab_desktop_layer",
+                                        "type": "variable_if",
+                                        "value": true
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "l",
+                                    "modifiers": {
+                                        "mandatory": ["control"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [{ "key_code": "f19" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "ctrl+hjkl to arrow keys",
                         "manipulators": [
                             {
@@ -11,7 +77,7 @@
                                     "key_code": "h",
                                     "modifiers": {
                                         "mandatory": ["control"],
-                                        "optional": ["caps_lock", "command"]
+                                        "optional": ["caps_lock", "command", "option"]
                                     }
                                 },
                                 "to": [{ "key_code": "left_arrow" }],
@@ -44,7 +110,7 @@
                                     "key_code": "l",
                                     "modifiers": {
                                         "mandatory": ["control"],
-                                        "optional": ["caps_lock", "command"]
+                                        "optional": ["caps_lock", "command", "option"]
                                     }
                                 },
                                 "to": [{ "key_code": "right_arrow" }],

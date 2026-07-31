@@ -11,12 +11,13 @@ shift + alt - k : yabai -m window --swap north 2>/dev/null || (yabai -m window -
 shift + alt - l : yabai -m window --swap east 2>/dev/null || (yabai -m window --display east && yabai -m display --focus east)
 
 # Move windows between virtual desktops
-ctrl + shift - h : yabai -m window --space prev
-ctrl + shift - l : yabai -m window --space next
+ctrl + shift + alt - h : yabai -m window --space prev
+ctrl + shift + alt - l : yabai -m window --space next
 
-# Focus virtual desktops on the focused window's display
-ctrl + alt - h : /bin/sh "$HOME/.config/yabai/focus-space.sh" prev
-ctrl + alt - l : /bin/sh "$HOME/.config/yabai/focus-space.sh" next
+# Focus virtual desktops on the focused window's display.
+# F18/F19 are emitted by the Karabiner ctrl+tab layer.
+f18 : /bin/sh "$HOME/.config/yabai/focus-space.sh" prev
+f19 : /bin/sh "$HOME/.config/yabai/focus-space.sh" next
 
 # Resize windows
 alt + cmd - h : yabai -m window --resize left:-40:0 2>/dev/null || yabai -m window --resize right:-40:0
