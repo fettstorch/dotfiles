@@ -2,14 +2,16 @@
 source ~/.promptrc
 [ -f /run/current-system/sw/share/zsh/site-functions/autojump.zsh ] && source /run/current-system/sw/share/zsh/site-functions/autojump.zsh
 
-export EDITOR=vim
-export VISUAL=vim
+export EDITOR=nvim
+export VISUAL=nvim
 
 export CLICOLOR=1
 export LSCOLORS=exfxcxdxbxegedabagacad
 
 # aliases
 alias lsl='ls -l'
+alias vim=nvim
+alias vi=nvim
 alias nixr='sudo darwin-rebuild switch --flake ~/dotfiles#Julians-MacBook-Pro'
 alias gs='git status -s'
 alias ..='cd ..'

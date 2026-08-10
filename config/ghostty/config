@@ -11,3 +11,28 @@ macos-titlebar-style = "hidden"
 background-opacity = 0.85
 background-blur-radius = 20
 unfocused-split-opacity = 0.3
+
+# Bridge macOS Cmd shortcuts into Neovim via the kitty keyboard protocol.
+# Ghostty encodes the combo as a CSI-u sequence: codepoint;modifier u, where
+# modifier = 1 + shift(1) + alt(2) + super/cmd(8). Neovim decodes it as <D-...>.
+# Keys: b=98, f=102, p=112, t=116, comma=44, period=46, 9=57. (Ghostty has no
+# inline comments, so the mapping notes live here.) These fire terminal-wide but
+# are inert outside nvim. Note: cmd+t overrides new_tab, cmd+9 overrides last_tab.
+#   cmd+b       -> <D-b>    go to definition
+#   cmd+shift+b -> <D-B>    definition in split
+#   alt+cmd+b   -> <M-D-b>  go to implementation
+#   cmd+,       -> <D-,>    jump back
+#   cmd+.       -> <D-.>    jump forward
+#   cmd+p       -> <D-p>    find files (Telescope)
+#   cmd+shift+f -> <D-F>    live grep (Telescope)
+#   cmd+t       -> <D-t>    workspace symbols (Telescope)
+#   cmd+9       -> <D-9>    git graph (gitgraph.nvim)
+keybind = cmd+b=csi:98;9u
+keybind = cmd+shift+b=csi:98;10u
+keybind = alt+cmd+b=csi:98;11u
+keybind = cmd+,=csi:44;9u
+keybind = cmd+.=csi:46;9u
+keybind = cmd+p=csi:112;9u
+keybind = cmd+shift+f=csi:102;10u
+keybind = cmd+t=csi:116;9u
+keybind = cmd+9=csi:57;9u

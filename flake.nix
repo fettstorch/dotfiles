@@ -14,6 +14,7 @@
     configuration = { pkgs, ... }: {
       environment.systemPackages = [
         pkgs.vim
+        pkgs.neovim
         pkgs.git
 
         pkgs.autojump
@@ -26,6 +27,25 @@
         pkgs.ghostty-bin
 
         pkgs.mise
+
+        # Language servers for Neovim (installed via Nix, not Mason).
+        pkgs.typescript-language-server
+        pkgs.nixd
+        pkgs.lua-language-server
+        pkgs.marksman
+
+        # tree-sitter CLI: required by nvim-treesitter (main branch) to build parsers.
+        pkgs.tree-sitter
+
+        # Telescope search/file engines.
+        pkgs.ripgrep
+        pkgs.fd
+
+        # Image processing for snacks.nvim image preview (webp/jpeg -> Kitty protocol).
+        pkgs.imagemagick
+
+        # Git TUI, opened from Neovim via snacks.lazygit.
+        pkgs.lazygit
       ];
 
       # Determinate Nix manages the daemon itself.
@@ -60,6 +80,14 @@
       # Enable sudo with Touch ID
       security.pam.services.sudo_local.touchIdAuth = true;
 
+      # Free cmd+t for Neovim (Telescope workspace symbols). Ghostty 1.3.x has a
+      # regression where keybinds can't override macOS menu shortcuts, and
+      # "New Tab" (cmd+t) is a native menu item. Remap that menu item to a
+      # throwaway combo so cmd+t falls through to Ghostty's keybind bridge.
+      system.defaults.CustomUserPreferences."com.mitchellh.ghostty".NSUserKeyEquivalents = {
+        "New Tab" = "@~^$t"; # cmd+opt+ctrl+shift+t — effectively unbound
+      };
+
       services.yabai.enable = true;
       services.skhd.enable = true;
 
@@ -87,6 +115,7 @@
             home.file.".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/zshrc";
             home.file.".promptrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/promptrc";
             home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/vimrc";
+            home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/nvim";
             home.file.".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/ghostty";
             home.file.".config/karabiner/karabiner.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/karabiner/karabiner.json";
             home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
