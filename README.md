@@ -7,7 +7,7 @@ A keyboard-first Apple-silicon macOS development workstation built with
 
 Yabai tiles everyday work windows, skhd and Karabiner provide a consistent
 HJKL-based navigation language across text, windows, displays, and Spaces, and
-Ghostty, zsh, Vim, and mise provide a compact, project-aware development
+Ghostty, zsh, Neovim, and mise provide a compact, project-aware development
 environment.
 
 ## Contents
@@ -15,6 +15,7 @@ environment.
 - [How the workstation is used](#how-the-workstation-is-used)
 - [What manages what](#what-manages-what)
 - [Managed software](#managed-software)
+- [Neovim](#neovim)
 - [Notable design choices](#notable-design-choices)
 - [Clean install](#clean-install)
 - [Personalizing this setup](#personalizing-this-setup)
@@ -75,7 +76,8 @@ configuration symlink, but the application and driver are installed separately.
 
 | Package | Purpose |
 |---------|---------|
-| vim | Default terminal editor |
+| [neovim](https://neovim.io) | Default terminal editor, configured in Lua under `config/nvim` |
+| vim | Kept as a minimal fallback (`vim`/`vi` are aliased to `nvim`) |
 | git | Version control |
 | [bat](https://github.com/sharkdp/bat) | `cat` replacement, aliased as `cat` |
 | [autojump](https://github.com/wting/autojump) | `j <dir>` directory jumping |
@@ -119,6 +121,7 @@ the live configuration rather than being copied into the Nix store.
 | skhd | `config/skhd/skhdrc` | Nix |
 | mise | `config/mise/config.toml` | Nix |
 | zsh | `zshrc` and `promptrc` | macOS, configured by Home Manager |
+| Neovim | `config/nvim/` (Lua; `lazy-lock.json` pins plugins) | Nix |
 | Vim | `vimrc` | Nix |
 
 ### Shell conveniences
@@ -133,9 +136,162 @@ exists.
 | `yabair` | Restart yabai |
 | `gs` | `git status -s` |
 | `cat` | `bat --paging=never` |
+| `vim`, `vi` | `nvim` |
 | `tre` | `tree -C --gitignore --dirsfirst` |
 | `lsl` | `ls -l` |
 | `..` | `cd ..` |
+
+## Neovim
+
+Neovim is the default editor, configured in Lua under `config/nvim/` and
+symlinked live by Home Manager. Plugins are managed by
+[lazy.nvim](https://github.com/folke/lazy.nvim) and pinned in
+`config/nvim/lazy-lock.json`; the language servers and CLI helpers the plugins
+shell out to are installed via Nix (not Mason), so the whole setup is
+reproducible. The editor binary itself is `pkgs.neovim` from the flake.
+
+### Layout
+
+```
+config/nvim/
+  init.lua                 leader keys, then loads the modules below
+  lua/config/options.lua   editor options (numbers, indent, winborder, ...)
+  lua/config/keymaps.lua   global key mappings
+  lua/config/autocmds.lua  autosave-on-focus-loss, file-tree auto-open
+  lua/config/transparency.lua  let Ghostty's background show through
+  lua/config/lazy.lua      bootstraps lazy.nvim
+  lua/plugins/*.lua        one spec file per plugin
+```
+
+The leader key is `,` (comma), matching the previous Cursor vim-mode leader.
+
+### Plugins
+
+| Plugin | Purpose |
+|--------|---------|
+| [lazy.nvim](https://github.com/folke/lazy.nvim) | Plugin manager |
+| [catppuccin](https://github.com/catppuccin/nvim) | Frappé colorscheme with a transparent background to match Ghostty |
+| [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (`main`) | Structural syntax highlighting; parsers built by the `tree-sitter` CLI |
+| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | Server configs; servers enabled via `vim.lsp.enable` |
+| [blink.cmp](https://github.com/saghen/blink.cmp) | As-you-type completion (LSP + snippets + buffer + path) |
+| [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection for blink |
+| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder (files, live grep, LSP symbols/refs) |
+| [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) | File-hierarchy sidebar |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | In-editor git: sign column, hunks, blame |
+| [gitgraph.nvim](https://github.com/isakbm/gitgraph.nvim) | Visual commit graph (branch DAG) |
+| [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Diff/history viewer; opens commit diffs from the graph |
+| [snacks.nvim](https://github.com/folke/snacks.nvim) | `image` (inline image preview) and `lazygit` (git TUI) modules |
+| [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | In-buffer Markdown rendering |
+| plenary.nvim, nui.nvim, nvim-web-devicons | Shared library / UI / icon dependencies |
+
+### Supporting tools (via Nix)
+
+Installed in `flake.nix` because plugins invoke them as external processes:
+`typescript-language-server`, `nixd`, `lua-language-server`, `marksman` (LSP
+servers); `tree-sitter` (parser builder); `ripgrep` and `fd` (Telescope);
+`imagemagick` (image preview); `lazygit` (git TUI).
+
+### Keybindings
+
+Leader is `,`. LSP mappings are buffer-local and active only once a language
+server attaches. Because Karabiner rewrites `ctrl+h/j/k/l` to arrow keys
+globally, split navigation is bound to both.
+
+**Editor & windows**
+
+| Key | Action |
+|-----|--------|
+| `ctrl+h/j/k/l` (arrows) | Move to the left/lower/upper/right split |
+| `ctrl+t` / `ctrl+n` / `ctrl+b` | New tab / next tab / previous tab |
+| `Y` | Yank the whole line (linewise) |
+| `F10` | Open the current file in the macOS default app |
+| `F12` | Run the current file with `bun` |
+| `,r` | Restart Neovim (reload the whole config) |
+| `,tm` | Toggle in-buffer Markdown rendering |
+
+**LSP**
+
+| Key | Action |
+|-----|--------|
+| `gd` / `gD` | Go to definition / declaration |
+| `gr` / `gi` | References / implementation |
+| `K` | Hover documentation |
+| `,rn` or `shift+F6` | Rename symbol |
+| `,ca` or `F6` | Code action |
+| `,e` | Show line diagnostic |
+| `F2` / `shift+F2` | Next / previous diagnostic |
+
+Resting the cursor on a symbol highlights its other uses in the file.
+
+**Telescope** (`,f` prefix)
+
+| Key | Action |
+|-----|--------|
+| `,ff` | Find files |
+| `,fg` | Live grep (project text) |
+| `,fw` | Grep the word under the cursor |
+| `,fb` / `,fr` | Open buffers / recent files |
+| `,fh` / `,fk` | Help tags / keymaps |
+| `,fs` / `,fS` | Document / workspace symbols |
+| `,fR` / `,fd` | References picker / diagnostics |
+
+Inside a picker: `ctrl+j`/`ctrl+k` (or arrows) move, `Enter` opens,
+`ctrl+v`/`ctrl+x`/`ctrl+t` open in vsplit/split/tab.
+
+**Git** (`,g` prefix)
+
+| Key | Action |
+|-----|--------|
+| `]c` / `[c` | Next / previous hunk |
+| `,gs` / `,gr` / `,gp` | Stage / reset / preview hunk |
+| `,gb` / `,gB` | Blame line / toggle inline blame |
+| `,gd` | Diff current file against the index |
+| `,gg` | Open lazygit (staging, commits, branches, stash, rebase) |
+| `,gl` | Open the commit graph |
+
+**File tree**
+
+| Key | Action |
+|-----|--------|
+| `,<Tab>` | Toggle the file tree |
+| (launch `nvim` with no file) | Auto-opens the tree, focused |
+
+Inside the tree: `j`/`k` move, `Enter` open, `Tab` expand/collapse,
+`s`/`S` open in vsplit/split, `t` new tab, `w` window-picker, `?` all mappings.
+
+**Completion** (Insert mode)
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Accept the highlighted suggestion |
+| `Up`/`Down` (or `ctrl+k`/`ctrl+j`) | Select previous / next |
+| `ctrl+space` | Open menu / toggle docs |
+| `ctrl+e` | Dismiss |
+| `Enter` | Newline (never hijacked) |
+
+### macOS Cmd shortcuts (bridged)
+
+Terminals don't transmit the Cmd modifier to Neovim by default. To keep the
+Cursor/WebStorm muscle memory, `config/ghostty/config` maps each Cmd combo to a
+kitty-keyboard-protocol escape sequence (`keybind = cmd+…=csi:…`), which Neovim
+decodes as a `<D-…>` mapping. These work only in Ghostty, and **editing them
+requires reloading Ghostty** (`cmd+shift+,`, or quit and relaunch — a new window
+is not enough).
+
+| Shortcut | Action |
+|----------|--------|
+| `cmd+b` | Go to definition |
+| `cmd+shift+b` | Definition in a split |
+| `alt+cmd+b` | Go to implementation |
+| `cmd+,` / `cmd+.` | Jump back / forward (jump list) |
+| `cmd+p` | Find files |
+| `cmd+shift+f` | Live grep |
+| `cmd+t` | Workspace symbols |
+| `cmd+9` | Commit graph |
+
+`cmd+t` collides with Ghostty's native **New Tab** menu item (a macOS menu
+shortcut that keybinds can't override in Ghostty 1.3.x). `flake.nix` therefore
+remaps that menu item away via `NSUserKeyEquivalents`, freeing `cmd+t`.
 
 ## Notable design choices
 
