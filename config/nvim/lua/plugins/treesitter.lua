@@ -16,6 +16,7 @@ local parsers = {
   "javascript",
   "nix",
   "lua",
+  "kotlin",
   "markdown",
   "markdown_inline",
   -- common companions

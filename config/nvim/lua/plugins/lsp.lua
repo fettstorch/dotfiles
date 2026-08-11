@@ -39,6 +39,7 @@ return {
       "nixd", -- Nix
       "lua_ls", -- lua-language-server
       "marksman", -- Markdown
+      "kotlin_language_server", -- Kotlin
     })
 
     -- Buffer-local keymaps, set only once a server actually attaches.

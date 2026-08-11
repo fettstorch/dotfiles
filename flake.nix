@@ -33,6 +33,7 @@
         pkgs.nixd
         pkgs.lua-language-server
         pkgs.marksman
+        pkgs.kotlin-language-server
 
         # tree-sitter CLI: required by nvim-treesitter (main branch) to build parsers.
         pkgs.tree-sitter
