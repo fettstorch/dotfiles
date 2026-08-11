@@ -14,6 +14,8 @@ local parsers = {
   "typescript",
   "tsx",
   "javascript",
+  "vue",
+  "svelte",
   "nix",
   "lua",
   "kotlin",

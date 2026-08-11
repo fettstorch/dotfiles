@@ -33,14 +33,43 @@ return {
       },
     })
 
+    -- Vue (Volar hybrid mode): ts_ls also handles .vue files and loads
+    -- @vue/typescript-plugin so it and vue_ls cooperate instead of clashing.
+    -- The Nix package ships the plugin as a pnpm workspace package with no
+    -- node_modules/@vue/typescript-plugin, so tsserver can't resolve it
+    -- directly. Symlink it into the cache dir where node resolution works, and
+    -- hand that dir to ts_ls as the plugin `location`.
+    local function vue_ts_plugin_location()
+      local exe = vim.fn.exepath("vue-language-server")
+      if exe == "" then return nil end
+      local uv = vim.uv or vim.loop
+      local store = vim.fn.resolve(exe):gsub("/bin/vue%-language%-server$", "")
+      local src = store .. "/lib/language-tools/packages/typescript-plugin"
+      if not uv.fs_stat(src) then return nil end
+      local loc = vim.fn.stdpath("cache") .. "/vue-ts-plugin"
+      vim.fn.mkdir(loc .. "/node_modules/@vue", "p")
+      local link = loc .. "/node_modules/@vue/typescript-plugin"
+      vim.fn.delete(link) -- refresh in case the store path changed
+      uv.fs_symlink(src, link)
+      return loc
+    end
+
+    local servers = { "ts_ls", "nixd", "lua_ls", "marksman", "kotlin_language_server", "svelte" }
+    local vue_plugin = vue_ts_plugin_location()
+    if vue_plugin then
+      vim.lsp.config("ts_ls", {
+        filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "vue" },
+        init_options = {
+          plugins = {
+            { name = "@vue/typescript-plugin", location = vue_plugin, languages = { "vue" } },
+          },
+        },
+      })
+      table.insert(servers, "vue_ls")
+    end
+
     -- Turn the servers on. Names match nvim-lspconfig's config names.
-    vim.lsp.enable({
-      "ts_ls", -- typescript-language-server (TS/JS)
-      "nixd", -- Nix
-      "lua_ls", -- lua-language-server
-      "marksman", -- Markdown
-      "kotlin_language_server", -- Kotlin
-    })
+    vim.lsp.enable(servers)
 
     -- Buffer-local keymaps, set only once a server actually attaches.
     -- (Telescope will later upgrade references/definitions/symbols to its
