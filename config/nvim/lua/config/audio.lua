@@ -2,9 +2,15 @@
 -- Uses macOS's built-in `afplay` (no plugin/dependency). Opening a supported
 -- file -- including from the file tree -- shows a tiny player and starts
 -- playback; `p` replays, `s` stops.
+--
+-- afplay chooses its decoder from the file *extension*. Some assets are
+-- mislabeled (e.g. real M4A/MP4 data with a `.aac` name), which afplay rejects.
+-- When the direct attempt fails we retry via a temp copy named `.m4a`, which
+-- afplay decodes fine.
 
 local group = vim.api.nvim_create_augroup("audio", { clear = true })
 local patterns = { "*.mp3", "*.aac", "*.m4a", "*.wav", "*.flac", "*.ogg", "*.opus" }
+local uv = vim.uv or vim.loop
 local job ---@type integer? -- id of the currently playing afplay job (one at a time)
 
 local function stop()
@@ -14,18 +20,33 @@ local function stop()
   end
 end
 
+local function afplay(path, on_done)
+  return vim.fn.jobstart({ "afplay", path }, { on_exit = on_done })
+end
+
 local function play(file)
   stop()
   local id
-  id = vim.fn.jobstart({ "afplay", file }, {
-    -- Only clear the handle if *this* job is still the current one. A killed
-    -- previous job must not wipe the handle of the one that replaced it.
-    on_exit = function()
-      if job == id then
-        job = nil
-      end
-    end,
-  })
+  id = afplay(file, function(_, code)
+    if job ~= id then
+      return -- a newer playback replaced us; don't touch its handle
+    end
+    if code == 0 then
+      job = nil
+    else
+      -- Direct play failed (likely an extension/content mismatch). Retry via a
+      -- temp copy named .m4a, which covers the common M4A-as-.aac case.
+      local tmp = vim.fn.stdpath("cache") .. "/nvim-audio-relabel.m4a"
+      uv.fs_copyfile(file, tmp)
+      local pid
+      pid = afplay(tmp, function()
+        if job == pid then
+          job = nil
+        end
+      end)
+      job = pid
+    end
+  end)
   job = id
 end
 
