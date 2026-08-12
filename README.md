@@ -284,7 +284,7 @@ is not enough).
 
 | Shortcut | Action |
 |----------|--------|
-| `cmd+b` | Go to definition |
+| `cmd+b` | Go to definition, or references when already on the definition |
 | `cmd+shift+b` | Definition in a split |
 | `alt+cmd+b` | Go to implementation |
 | `cmd+,` / `cmd+.` | Jump back / forward (jump list) |
