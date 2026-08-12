@@ -87,6 +87,39 @@ return {
           vim.lsp.buf.definition()
         end
 
+        -- cmd+b, Cursor-style: on a usage jump to the definition; when already
+        -- on the definition, show usages (references) instead.
+        local function definition_or_references()
+          local buf = vim.api.nvim_get_current_buf()
+          local client = vim.lsp.get_clients({ bufnr = buf, method = "textDocument/definition" })[1]
+          if not client then return end
+          local params = vim.lsp.util.make_position_params(0, client.offset_encoding)
+          local results = vim.lsp.buf_request_sync(buf, "textDocument/definition", params, 1500)
+          local cur_line = vim.api.nvim_win_get_cursor(0)[1] - 1
+          local cur_uri = vim.uri_from_bufnr(buf)
+          local at_definition = false
+          for _, r in pairs(results or {}) do
+            local result = r.result
+            if result then
+              local locs = (result.uri or result.targetUri) and { result } or result
+              for _, loc in ipairs(locs) do
+                local uri = loc.uri or loc.targetUri
+                local range = loc.range or loc.targetSelectionRange or loc.targetRange
+                if uri == cur_uri and range and range.start.line == cur_line then
+                  at_definition = true
+                end
+              end
+            end
+          end
+          if at_definition then
+            if not pcall(function() require("telescope.builtin").lsp_references({ bufnr = buf }) end) then
+              vim.lsp.buf.references()
+            end
+          else
+            vim.lsp.buf.definition()
+          end
+        end
+
         -- Vim-native defaults.
         map("n", "gd", vim.lsp.buf.definition, "Go to definition")
         map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
@@ -102,7 +135,7 @@ return {
         map("n", "<S-F6>", vim.lsp.buf.rename, "Rename symbol (shift+f6)")
 
         -- Cursor Cmd habits, bridged from Ghostty (see config/ghostty/config).
-        map({ "n", "i" }, "<D-b>", vim.lsp.buf.definition, "Go to definition (cmd+b)")
+        map({ "n", "i" }, "<D-b>", definition_or_references, "Definition, or references if on it (cmd+b)")
         map({ "n", "i" }, "<D-B>", definition_split, "Definition in split (cmd+shift+b)")
         map({ "n", "i" }, "<M-D-b>", vim.lsp.buf.implementation, "Go to implementation (alt+cmd+b)")
 
