@@ -5,7 +5,7 @@
 
 local group = vim.api.nvim_create_augroup("audio", { clear = true })
 local patterns = { "*.mp3", "*.aac", "*.m4a", "*.wav", "*.flac", "*.ogg", "*.opus" }
-local job ---@type integer? -- current afplay job (one at a time)
+local job ---@type integer? -- id of the currently playing afplay job (one at a time)
 
 local function stop()
   if job then
@@ -16,14 +16,25 @@ end
 
 local function play(file)
   stop()
-  job = vim.fn.jobstart({ "afplay", file }, { on_exit = function() job = nil end })
+  local id
+  id = vim.fn.jobstart({ "afplay", file }, {
+    -- Only clear the handle if *this* job is still the current one. A killed
+    -- previous job must not wipe the handle of the one that replaced it.
+    on_exit = function()
+      if job == id then
+        job = nil
+      end
+    end,
+  })
+  job = id
 end
 
 vim.api.nvim_create_autocmd("BufReadCmd", {
   group = group,
   pattern = patterns,
   callback = function(ev)
-    local file, buf = ev.match, ev.buf
+    local buf = ev.buf
+    local file = vim.fn.fnamemodify(ev.match, ":p") -- absolute path for afplay
     vim.bo[buf].buftype = "nofile" -- never treat it as a writable text file
     vim.bo[buf].modifiable = true
     vim.api.nvim_buf_set_lines(buf, 0, -1, false, {
@@ -38,6 +49,3 @@ vim.api.nvim_create_autocmd("BufReadCmd", {
     play(file) -- auto-play on open
   end,
 })
-
--- Stop playback when the player buffer is closed.
-vim.api.nvim_create_autocmd("BufDelete", { group = group, pattern = patterns, callback = stop })
