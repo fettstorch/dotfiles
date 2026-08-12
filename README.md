@@ -194,6 +194,13 @@ Installed in `flake.nix` because plugins invoke them as external processes:
 `ripgrep` and `fd` (Telescope);
 `imagemagick` (image preview); `lazygit` (git TUI).
 
+### Media files
+
+Opening an image (`.png`/`.jpg`/`.webp`/…) renders it inline via snacks.nvim +
+ImageMagick. Opening an audio file (`.mp3`/`.aac`/`.m4a`/`.wav`/`.flac`/`.ogg`/
+`.opus`) — including from the file tree — shows a small player and plays it with
+macOS `afplay` (`p` replay, `s` stop) instead of dumping binary.
+
 ### Keybindings
 
 Leader is `,`. LSP mappings are buffer-local and active only once a language

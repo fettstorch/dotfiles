@@ -1,0 +1,43 @@
+-- Play audio files instead of loading their binary contents into a buffer.
+-- Uses macOS's built-in `afplay` (no plugin/dependency). Opening a supported
+-- file -- including from the file tree -- shows a tiny player and starts
+-- playback; `p` replays, `s` stops.
+
+local group = vim.api.nvim_create_augroup("audio", { clear = true })
+local patterns = { "*.mp3", "*.aac", "*.m4a", "*.wav", "*.flac", "*.ogg", "*.opus" }
+local job ---@type integer? -- current afplay job (one at a time)
+
+local function stop()
+  if job then
+    vim.fn.jobstop(job)
+    job = nil
+  end
+end
+
+local function play(file)
+  stop()
+  job = vim.fn.jobstart({ "afplay", file }, { on_exit = function() job = nil end })
+end
+
+vim.api.nvim_create_autocmd("BufReadCmd", {
+  group = group,
+  pattern = patterns,
+  callback = function(ev)
+    local file, buf = ev.match, ev.buf
+    vim.bo[buf].buftype = "nofile" -- never treat it as a writable text file
+    vim.bo[buf].modifiable = true
+    vim.api.nvim_buf_set_lines(buf, 0, -1, false, {
+      "  ♪ " .. vim.fn.fnamemodify(file, ":t"),
+      "",
+      "  p  play / replay",
+      "  s  stop",
+    })
+    vim.bo[buf].modifiable = false
+    vim.keymap.set("n", "p", function() play(file) end, { buffer = buf, desc = "Play audio" })
+    vim.keymap.set("n", "s", stop, { buffer = buf, desc = "Stop audio" })
+    play(file) -- auto-play on open
+  end,
+})
+
+-- Stop playback when the player buffer is closed.
+vim.api.nvim_create_autocmd("BufDelete", { group = group, pattern = patterns, callback = stop })
