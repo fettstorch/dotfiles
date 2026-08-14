@@ -189,9 +189,9 @@ The leader key is `,` (comma), matching the previous Cursor vim-mode leader.
 
 Installed in `flake.nix` because plugins invoke them as external processes:
 `typescript-language-server`, `nixd`, `lua-language-server`, `marksman`,
-`kotlin-language-server`, `vue-language-server`, `svelte-language-server`
-(LSP servers); `tree-sitter` (parser builder);
-`ripgrep` and `fd` (Telescope);
+`kotlin-language-server`, `vue-language-server`, `svelte-language-server`,
+`bash-language-server` (LSP servers); `tree-sitter` (parser builder);
+`ripgrep` and `fd` (Telescope); `shellcheck` (shell diagnostics);
 `imagemagick` (image preview); `lazygit` (git TUI).
 
 ### Media files

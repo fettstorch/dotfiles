@@ -36,6 +36,8 @@
         pkgs.kotlin-language-server
         pkgs.vue-language-server
         pkgs.svelte-language-server
+        pkgs.bash-language-server
+        pkgs.shellcheck # bash-language-server uses it for diagnostics
 
         # tree-sitter CLI: required by nvim-treesitter (main branch) to build parsers.
         pkgs.tree-sitter

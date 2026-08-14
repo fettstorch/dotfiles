@@ -54,7 +54,7 @@ return {
       return loc
     end
 
-    local servers = { "ts_ls", "nixd", "lua_ls", "marksman", "kotlin_language_server", "svelte" }
+    local servers = { "ts_ls", "nixd", "lua_ls", "marksman", "kotlin_language_server", "svelte", "bashls" }
     local vue_plugin = vue_ts_plugin_location()
     if vue_plugin then
       vim.lsp.config("ts_ls", {
