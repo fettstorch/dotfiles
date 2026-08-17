@@ -54,7 +54,7 @@ return {
       return loc
     end
 
-    local servers = { "ts_ls", "nixd", "lua_ls", "marksman", "kotlin_language_server", "svelte", "bashls" }
+    local servers = { "ts_ls", "nixd", "lua_ls", "marksman", "kotlin_language_server", "svelte", "bashls", "eslint" }
     local vue_plugin = vue_ts_plugin_location()
     if vue_plugin then
       vim.lsp.config("ts_ls", {
@@ -67,6 +67,30 @@ return {
       })
       table.insert(servers, "vue_ls")
     end
+
+    -- ESLint's default config attaches on any lockfile/.git, which would start
+    -- it in non-ESLint (e.g. oxc) projects. Restrict it to projects that
+    -- actually have an ESLint config, and fix on save.
+    vim.lsp.config("eslint", {
+      root_dir = function(bufnr, on_dir)
+        local root = vim.fs.root(bufnr, {
+          ".eslintrc", ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.yaml",
+          ".eslintrc.yml", ".eslintrc.json", "eslint.config.js",
+          "eslint.config.mjs", "eslint.config.cjs", "eslint.config.ts",
+        })
+        if root then
+          on_dir(root) -- omit -> server never starts for this buffer
+        end
+      end,
+    })
+    vim.api.nvim_create_autocmd("BufWritePre", {
+      group = vim.api.nvim_create_augroup("eslint-fix", { clear = true }),
+      callback = function(ev)
+        if #vim.lsp.get_clients({ bufnr = ev.buf, name = "eslint" }) > 0 then
+          vim.cmd("LspEslintFixAll")
+        end
+      end,
+    })
 
     -- Turn the servers on. Names match nvim-lspconfig's config names.
     vim.lsp.enable(servers)

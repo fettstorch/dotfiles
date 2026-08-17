@@ -182,6 +182,8 @@ The leader key is `,` (comma), matching the previous Cursor vim-mode leader.
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Diff/history viewer; opens commit diffs from the graph |
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | `image` (inline image preview) and `lazygit` (git TUI) modules |
 | [flash.nvim](https://github.com/folke/flash.nvim) | EasyMotion-style jump-to-anywhere motion |
+| [conform.nvim](https://github.com/stevearc/conform.nvim) | Format on save with the project's own formatter |
+| [nvim-lint](https://github.com/mfussenegger/nvim-lint) | Lint on save with the project's own CLI linter |
 | plenary.nvim, nui.nvim, nvim-web-devicons | Shared library / UI / icon dependencies |
 
 ### Supporting tools (via Nix)
@@ -189,8 +191,9 @@ The leader key is `,` (comma), matching the previous Cursor vim-mode leader.
 Installed in `flake.nix` because plugins invoke them as external processes:
 `typescript-language-server`, `nixd`, `lua-language-server`, `marksman`,
 `kotlin-language-server`, `vue-language-server`, `svelte-language-server`,
-`bash-language-server` (LSP servers); `tree-sitter` (parser builder);
-`ripgrep` and `fd` (Telescope); `shellcheck` (shell diagnostics);
+`bash-language-server`, `vscode-langservers-extracted` (ESLint) (LSP servers);
+`tree-sitter` (parser builder); `ripgrep` and `fd` (Telescope);
+`shellcheck` (shell diagnostics);
 `imagemagick` (image preview); `lazygit` (git TUI).
 
 ### Media files
@@ -199,6 +202,26 @@ Opening an image (`.png`/`.jpg`/`.webp`/…) renders it inline via snacks.nvim +
 ImageMagick. Opening an audio file (`.mp3`/`.aac`/`.m4a`/`.wav`/`.flac`/`.ogg`/
 `.opus`) — including from the file tree — shows a small player and plays it with
 macOS `afplay` (`p` replay, `s` stop) instead of dumping binary.
+
+### Formatting & linting (per project)
+
+Format-on-save and lint-on-save use **each project's own tool, version, and
+config** — nothing is imposed globally. Two layers:
+
+- **Format** ([conform.nvim](https://github.com/stevearc/conform.nvim)): for web
+  filetypes it tries `biome` → `oxfmt` → `prettier` and runs the first whose
+  **config exists** in the project, via the **project-local** binary
+  (`node_modules/.bin`). No config → the file is left untouched (no LSP-format
+  fallback).
+- **Lint** ([nvim-lint](https://github.com/mfussenegger/nvim-lint) + ESLint LSP):
+  `oxlint` and `biome` run as diagnostics when their config is present (local
+  binary); ESLint runs via its language server, gated to projects that have an
+  ESLint config, with fix-all on save.
+
+Because each tool reads its own config and the local binary is used, different
+projects get their own rulesets automatically. Add a candidate tool by editing
+`lua/plugins/format.lua` / `lua/plugins/lint.lua`; resolution helpers live in
+`lua/config/project.lua`.
 
 ### Keybindings
 

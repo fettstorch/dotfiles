@@ -38,6 +38,7 @@
         pkgs.svelte-language-server
         pkgs.bash-language-server
         pkgs.shellcheck # bash-language-server uses it for diagnostics
+        pkgs.vscode-langservers-extracted # ESLint language server
 
         # tree-sitter CLI: required by nvim-treesitter (main branch) to build parsers.
         pkgs.tree-sitter
