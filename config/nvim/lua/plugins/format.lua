@@ -1,7 +1,8 @@
 -- conform.nvim: format on save with each project's OWN formatter.
 --
--- Per web filetype it tries biome -> oxfmt -> prettier and runs the FIRST whose
--- config exists in the project (stop_after_first), via the project-local binary.
+-- Per web filetype it tries oxfmt -> prettier and runs the FIRST whose config
+-- exists in the project (stop_after_first), via the project-local binary.
+-- (biome formats via the fix-on-save hook in lua/config/fixonsave.lua.)
 -- lsp_format = "never" + config-gated conditions mean a project with no
 -- formatter config is never reformatted.
 
@@ -17,7 +18,7 @@ return {
     }
     local formatters_by_ft = {}
     for _, ft in ipairs(web) do
-      formatters_by_ft[ft] = { "biome", "oxfmt", "prettier", stop_after_first = true }
+      formatters_by_ft[ft] = { "oxfmt", "prettier", stop_after_first = true }
     end
 
     return {
@@ -33,10 +34,6 @@ return {
             ".prettierrc.js", ".prettierrc.cjs", ".prettierrc.mjs",
             "prettier.config.js", "prettier.config.cjs", "prettier.config.mjs",
           }),
-        },
-        biome = {
-          command = p.local_bin("biome"),
-          condition = p.has_config({ "biome.json", "biome.jsonc" }),
         },
         oxfmt = {
           command = p.local_bin("oxfmt"),

@@ -205,23 +205,24 @@ macOS `afplay` (`p` replay, `s` stop) instead of dumping binary.
 
 ### Formatting & linting (per project)
 
-Format-on-save and lint-on-save use **each project's own tool, version, and
-config** — nothing is imposed globally. Two layers:
+Format-on-save, auto-fix-on-save, and lint diagnostics all use **each project's
+own tool, version, and config** — nothing is imposed globally. Everything is
+gated on the tool's config being present and runs the **project-local** binary
+(`node_modules/.bin`), so a project without a given tool is untouched.
 
-- **Format** ([conform.nvim](https://github.com/stevearc/conform.nvim)): for web
-  filetypes it tries `biome` → `oxfmt` → `prettier` and runs the first whose
-  **config exists** in the project, via the **project-local** binary
-  (`node_modules/.bin`). No config → the file is left untouched (no LSP-format
-  fallback).
-- **Lint** ([nvim-lint](https://github.com/mfussenegger/nvim-lint) + ESLint LSP):
-  `oxlint` and `biome` run as diagnostics when their config is present (local
-  binary); ESLint runs via its language server, gated to projects that have an
-  ESLint config, with fix-all on save.
+- **Format on save** ([conform.nvim](https://github.com/stevearc/conform.nvim)):
+  web filetypes try `oxfmt` → `prettier` (first with config wins). No config →
+  left untouched (no LSP-format fallback).
+- **Fix on save** (`lua/config/fixonsave.lua`): `oxlint --fix` and
+  `biome check --write` (format + safe lint fixes) run on the saved file, then
+  the buffer reloads. ESLint fixes via its LSP (`LspEslintFixAll`).
+- **Lint diagnostics** ([nvim-lint](https://github.com/mfussenegger/nvim-lint) +
+  ESLint LSP): `oxlint`, `biome`, and ESLint surface remaining issues. ESLint's
+  LSP is gated to projects that actually have an ESLint config.
 
-Because each tool reads its own config and the local binary is used, different
-projects get their own rulesets automatically. Add a candidate tool by editing
-`lua/plugins/format.lua` / `lua/plugins/lint.lua`; resolution helpers live in
-`lua/config/project.lua`.
+Different projects get their own rulesets automatically. Add a candidate tool in
+`lua/plugins/format.lua`, `lua/plugins/lint.lua`, or `lua/config/fixonsave.lua`;
+resolution helpers live in `lua/config/project.lua`.
 
 ### Keybindings
 
