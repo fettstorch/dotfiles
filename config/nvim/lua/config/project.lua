@@ -6,10 +6,14 @@
 local M = {}
 local uv = vim.uv or vim.loop
 
--- Nearest project-local binary above `dirname`, or nil.
+-- First project-local binary found walking up (checks EVERY ancestor
+-- node_modules, so monorepos where the tool lives in the root node_modules work
+-- even from a nested package). nil if none.
 local function nearest_bin(dirname, name)
-  local nm = vim.fs.find("node_modules", { path = dirname, upward = true, type = "directory" })[1]
-  if nm then
+  local mods = vim.fs.find("node_modules", {
+    path = dirname, upward = true, type = "directory", limit = math.huge,
+  })
+  for _, nm in ipairs(mods) do
     local bin = nm .. "/.bin/" .. name
     if uv.fs_stat(bin) then
       return bin
@@ -41,6 +45,11 @@ end
 function M.config_present(bufnr, files)
   local dir = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ":h")
   return vim.fs.find(files, { path = dir, upward = true })[1] ~= nil
+end
+
+-- True if the buffer is a file inside node_modules (never format/lint deps).
+function M.is_dependency(bufnr)
+  return vim.api.nvim_buf_get_name(bufnr):find("/node_modules/", 1, true) ~= nil
 end
 
 return M

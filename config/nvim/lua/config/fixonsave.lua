@@ -22,7 +22,7 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   group = vim.api.nvim_create_augroup("fix-on-save", { clear = true }),
   callback = function(ev)
     local buf = ev.buf
-    if not web[vim.bo[buf].filetype] then
+    if not web[vim.bo[buf].filetype] or p.is_dependency(buf) then
       return
     end
     local file = vim.api.nvim_buf_get_name(buf)

@@ -23,9 +23,14 @@ return {
 
     return {
       formatters_by_ft = formatters_by_ft,
-      -- Only conform formatters run; no LSP-format fallback -> projects without
-      -- a matching config are left untouched.
-      format_on_save = { timeout_ms = 3000, lsp_format = "never" },
+      -- Only conform formatters run (no LSP-format fallback), and never inside
+      -- node_modules -> projects without a matching config are left untouched.
+      format_on_save = function(bufnr)
+        if p.is_dependency(bufnr) then
+          return
+        end
+        return { timeout_ms = 3000, lsp_format = "never" }
+      end,
       formatters = {
         prettier = {
           command = p.local_bin("prettier"),

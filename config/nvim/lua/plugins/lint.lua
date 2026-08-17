@@ -24,7 +24,7 @@ return {
       group = vim.api.nvim_create_augroup("nvim-lint", { clear = true }),
       callback = function(args)
         local buf = args.buf
-        if not web[vim.bo[buf].filetype] then
+        if not web[vim.bo[buf].filetype] or p.is_dependency(buf) then
           return
         end
         for name, spec in pairs(linters) do
