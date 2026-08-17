@@ -181,7 +181,6 @@ The leader key is `,` (comma), matching the previous Cursor vim-mode leader.
 | [gitgraph.nvim](https://github.com/isakbm/gitgraph.nvim) | Visual commit graph (branch DAG) |
 | [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Diff/history viewer; opens commit diffs from the graph |
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | `image` (inline image preview) and `lazygit` (git TUI) modules |
-| [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | In-buffer Markdown rendering |
 | [flash.nvim](https://github.com/folke/flash.nvim) | EasyMotion-style jump-to-anywhere motion |
 | plenary.nvim, nui.nvim, nvim-web-devicons | Shared library / UI / icon dependencies |
 
@@ -217,7 +216,6 @@ globally, split navigation is bound to both.
 | `F10` | Open the current file in the macOS default app |
 | `F12` | Run the current file with `bun` |
 | `,r` | Restart Neovim (reload the whole config) |
-| `,tm` | Toggle in-buffer Markdown rendering |
 | `,.` / `,m` | Flash jump forward / backward (EasyMotion-style) |
 
 **LSP**
