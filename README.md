@@ -297,6 +297,7 @@ is not enough).
 | `cmd+shift+f` | Live grep |
 | `cmd+t` | Workspace symbols |
 | `cmd+9` | Commit graph |
+| `cmd+s` | Save (write) the current file |
 
 `cmd+t` collides with Ghostty's native **New Tab** menu item (a macOS menu
 shortcut that keybinds can't override in Ghostty 1.3.x). `flake.nix` therefore

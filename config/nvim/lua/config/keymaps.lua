@@ -44,3 +44,13 @@ map("n", "<S-F2>", function() vim.diagnostic.jump({ count = -1, float = true }) 
 -- Jump-list navigation, bridged from Cursor's cmd+, / cmd+. (see config/ghostty/config).
 map("n", "<D-,>", "<C-o>", { desc = "Jump back (cmd+,)" })
 map("n", "<D-.>", "<C-i>", { desc = "Jump forward (cmd+.)" })
+
+-- Save with cmd+s (bridged, see config/ghostty/config). Writes real file
+-- buffers only, so it no-ops on the file tree / audio player instead of erroring.
+-- <cmd> keeps the current mode, so it also saves mid-typing in Insert mode.
+local function save()
+  if vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= "" then
+    vim.cmd("write")
+  end
+end
+map({ "n", "i", "v" }, "<D-s>", save, { desc = "Save file (cmd+s)" })
