@@ -179,7 +179,7 @@ The leader key is `,` (comma), matching the previous Cursor vim-mode leader.
 | [neo-tree.nvim](https://github.com/nvim-neo-tree/neo-tree.nvim) | File-hierarchy sidebar |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | In-editor git: sign column, hunks, blame |
 | [gitgraph.nvim](https://github.com/isakbm/gitgraph.nvim) | Visual commit graph (branch DAG) |
-| [diffview.nvim](https://github.com/sindrets/diffview.nvim) | Diff/history viewer; opens commit diffs from the graph |
+| [diffview.nvim](https://github.com/sindrets/diffview.nvim) | File/line history, working-tree diffs; also opens commit diffs from the graph |
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | `image` (inline image preview) and `lazygit` (git TUI) modules |
 | [flash.nvim](https://github.com/folke/flash.nvim) | EasyMotion-style jump-to-anywhere motion |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Format on save with the project's own formatter |
@@ -281,6 +281,9 @@ Inside a picker: `ctrl+j`/`ctrl+k` (or arrows) move, `Enter` opens,
 | `,gd` | Diff current file against the index |
 | `,gg` | Open lazygit (staging, commits, branches, stash, rebase) |
 | `,gl` | Open the commit graph |
+| `,gh` / `,gH` | File history / whole-repo history (diffview) |
+| `,gh` (visual) | History of the selected lines |
+| `,gv` / `,gq` | Diff working tree against index / close diffview |
 
 **File tree**
 
