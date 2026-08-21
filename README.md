@@ -235,6 +235,7 @@ globally, split navigation is bound to both.
 | Key | Action |
 |-----|--------|
 | `ctrl+h/j/k/l` (arrows) | Move to the left/lower/upper/right split |
+| `,a` / `,s` · `,ctrl-a` / `,ctrl-s` | Resize split: wider / narrower · taller / shorter (sticky: keep tapping to repeat) |
 | `ctrl+t` / `ctrl+n` / `ctrl+b` | New tab / next tab / previous tab |
 | `Y` | Yank the whole line (linewise) |
 | `F10` | Open the current file in the macOS default app |
@@ -289,11 +290,12 @@ Inside a picker: `ctrl+j`/`ctrl+k` (or arrows) move, `Enter` opens,
 
 | Key | Action |
 |-----|--------|
-| `,<Tab>` | Toggle the file tree |
+| `,<Tab>` | Toggle the file tree (sticky: keep tapping `<Tab>` to peek/close) |
 | (launch `nvim` with no file) | Auto-opens the tree, focused |
 
-Inside the tree: `j`/`k` move, `Enter` open, `Tab` expand/collapse,
-`s`/`S` open in vsplit/split, `t` new tab, `w` window-picker, `?` all mappings.
+Inside the tree: `j`/`k` move, `Enter` open (expand/collapse dirs), `s`/`S`
+open in vsplit/split, `t` new tab, `C` collapse dir, `z` collapse all,
+`<BS>` go up a dir, `.` set dir as root, `?` all mappings.
 
 **Completion** (Insert mode)
 

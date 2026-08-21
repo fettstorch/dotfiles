@@ -14,7 +14,30 @@ return {
   },
   cmd = "Neotree",
   keys = {
-    { "<leader><Tab>", "<cmd>Neotree toggle<cr>", desc = "Toggle file tree" },
+    {
+      "<leader><Tab>",
+      function()
+        -- Sticky: <leader><Tab> toggles, then bare <Tab> keeps toggling
+        -- (quick peek without re-pressing the leader). Any other key exits.
+        require("config.sticky").repeater({
+          ["\t"] = function()
+            vim.cmd("Neotree toggle")
+            -- neo-tree fills its buffer asynchronously; let it populate (and
+            -- repaint) before the sticky loop blocks on the next key, else the
+            -- tree shows up empty until you press something.
+            vim.wait(300, function()
+              for _, w in ipairs(vim.api.nvim_list_wins()) do
+                if vim.bo[vim.api.nvim_win_get_buf(w)].filetype == "neo-tree" then
+                  return vim.api.nvim_buf_line_count(vim.api.nvim_win_get_buf(w)) > 1
+                end
+              end
+              return true -- no tree window (just closed) -> no need to wait
+            end, 10)
+          end,
+        }, "\t")()
+      end,
+      desc = "Toggle file tree (repeat <Tab>)",
+    },
   },
   opts = {
     filesystem = {
@@ -24,9 +47,6 @@ return {
     },
     window = {
       width = 32,
-      mappings = {
-        ["<Tab>"] = "toggle_node", -- expand/collapse without leaving the tree
-      },
     },
   },
 }

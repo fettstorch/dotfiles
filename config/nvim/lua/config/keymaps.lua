@@ -16,6 +16,21 @@ map("n", "<Down>", "<C-w>j", { desc = "Go to lower split" })
 map("n", "<Up>", "<C-w>k", { desc = "Go to upper split" })
 map("n", "<Right>", "<C-w>l", { desc = "Go to right split" })
 
+-- Resize the current split (also the file tree). After the first press the
+-- leader sticks: keep tapping a/s (width) or <C-a>/<C-s> (height) to repeat;
+-- any other key leaves resize mode. wincmd (not raw <C-w>) avoids the terminal.
+local sticky = require("config.sticky")
+local resize = {
+  ["a"] = function() vim.cmd("5wincmd >") end,
+  ["s"] = function() vim.cmd("5wincmd <") end,
+  ["\1"] = function() vim.cmd("3wincmd +") end, -- <C-a>
+  ["\19"] = function() vim.cmd("3wincmd -") end, -- <C-s>
+}
+map("n", "<leader>a", sticky.repeater(resize, "a"), { desc = "Resize: widen (repeat a/s/C-a/C-s)" })
+map("n", "<leader>s", sticky.repeater(resize, "s"), { desc = "Resize: narrow" })
+map("n", "<leader><C-a>", sticky.repeater(resize, "\1"), { desc = "Resize: taller" })
+map("n", "<leader><C-s>", sticky.repeater(resize, "\19"), { desc = "Resize: shorter" })
+
 -- Tabs, Firefox-style.
 map("n", "<C-t>", "<cmd>tabnew<cr>", { desc = "New tab" })
 map("n", "<C-n>", "<cmd>tabnext<cr>", { desc = "Next tab" })
