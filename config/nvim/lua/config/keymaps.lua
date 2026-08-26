@@ -62,10 +62,14 @@ map("n", "<D-.>", "<C-i>", { desc = "Jump forward (cmd+.)" })
 
 -- Save with cmd+s (bridged, see config/ghostty/config). Writes real file
 -- buffers only, so it no-ops on the file tree / audio player instead of erroring.
--- <cmd> keeps the current mode, so it also saves mid-typing in Insert mode.
+-- Saves mid-typing (the text is already in the buffer), then drops to Normal
+-- mode -- like reflexively hitting Esc after a save.
 local function save()
   if vim.bo.buftype == "" and vim.api.nvim_buf_get_name(0) ~= "" then
     vim.cmd("write")
+  end
+  if vim.api.nvim_get_mode().mode ~= "n" then
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", false)
   end
 end
 map({ "n", "i", "v" }, "<D-s>", save, { desc = "Save file (cmd+s)" })
