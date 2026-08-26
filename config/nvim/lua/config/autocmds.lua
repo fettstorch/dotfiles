@@ -28,11 +28,16 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
   end,
 })
 
--- Open AND focus the file tree when nvim starts with no file argument, so you
--- can navigate it immediately.
+-- On startup: if a restart snapshot is waiting, restore it (and skip the tree
+-- auto-open). Otherwise open AND focus the file tree when nvim starts with no
+-- file argument, so you can navigate it immediately.
 vim.api.nvim_create_autocmd("VimEnter", {
   group = group,
   callback = function()
+    if require("config.session").pending() then
+      vim.schedule(require("config.session").restore)
+      return
+    end
     -- argc() == 0 means no file/dir was passed. Skip when reading from stdin.
     if vim.fn.argc() == 0 and vim.o.buftype == "" then
       vim.cmd("Neotree focus")

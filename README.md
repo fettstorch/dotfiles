@@ -240,7 +240,7 @@ globally, split navigation is bound to both.
 | `Y` | Yank the whole line (linewise) |
 | `F10` | Open the current file in the macOS default app |
 | `F12` | Run the current file with `bun` |
-| `,r` | Restart Neovim (reload the whole config) |
+| `,r` | Restart Neovim (reload the whole config; keeps open files) |
 | `,.` / `,m` | Flash jump forward / backward (EasyMotion-style) |
 
 **LSP**

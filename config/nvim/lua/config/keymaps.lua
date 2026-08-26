@@ -48,9 +48,11 @@ map("i", "<F10>", "<Esc><cmd>w<cr><cmd>silent !open %<cr><cmd>redraw!<cr>", { de
 map("n", "<F12>", "<cmd>!bun %<cr>", { desc = "Run file with bun" })
 map("i", "<F12>", "<Esc><cmd>w<cr><cmd>!bun %<cr>", { desc = "Run file with bun" })
 
--- Restart Neovim in place to reload the whole config (reopens the same files).
--- Warns on unsaved changes; use :restart! yourself to force-discard them.
-map("n", "<leader>r", "<cmd>restart<cr>", { desc = "Restart Neovim (reload config)" })
+-- Restart Neovim in place to reload the whole config. Snapshots the open files
+-- first and restores them on the next startup (plain :restart only reopens the
+-- original file args). Warns on unsaved changes; use :restart! to force.
+map("n", "<leader>r", function() require("config.session").save_and_restart() end,
+  { desc = "Restart Neovim (reload config, keep files)" })
 
 -- Diagnostics navigation (Cursor: f2 = next error, shift+f2 = previous).
 map("n", "<F2>", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next diagnostic" })
