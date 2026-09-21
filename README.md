@@ -114,7 +114,7 @@ the live configuration rather than being copied into the Nix store.
 
 | Application | Configuration | Installation owner |
 |-------------|---------------|--------------------|
-| Ghostty | `config/ghostty/config` — Catppuccin Frappe, Mononoki Nerd Font, translucent blurred background | Nix |
+| Ghostty | `config/ghostty/config` — Catppuccin Frappe, Monaspice Argon Nerd Font, translucent blurred background | Nix |
 | Karabiner-Elements | `config/karabiner/karabiner.json` | Official installer |
 | GitHub CLI | `config/gh-config.yml` | mise |
 | yabai | `config/yabai/yabairc` and `focus-space.sh` | Nix |

@@ -59,6 +59,7 @@
 
       fonts.packages = [
         pkgs.nerd-fonts.mononoki
+        pkgs.nerd-fonts.monaspace
       ];
 
       # Set Git commit hash for darwin-version.
