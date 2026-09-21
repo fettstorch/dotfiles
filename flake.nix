@@ -127,6 +127,7 @@
             home.file.".config/karabiner/karabiner.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/karabiner/karabiner.json";
             home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
             home.file.".config/yabai/yabairc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/yabairc";
+            home.file.".config/yabai/focus-window.sh".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/focus-window.sh";
             home.file.".config/yabai/focus-space.sh".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/focus-space.sh";
             home.file.".config/skhd/skhdrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/skhd/skhdrc";
             home.file.".config/mise/config.toml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/mise/config.toml";

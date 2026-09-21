@@ -43,7 +43,7 @@ HJKL is the shared directional vocabulary:
 | Shortcut | Action |
 |----------|--------|
 | `ctrl + h/j/k/l` | Send left/down/up/right arrow keys globally |
-| `alt + h/j/k/l` | Focus a window, falling through to the next display at an edge |
+| `alt + h/j/k/l` | Focus a window, choosing the geometrically nearest window when crossing a display edge |
 | `shift + alt + h/j/k/l` | Swap/move a window, falling through to the next display at an edge |
 | Hold `ctrl + tab`, then press `h/l` | Focus the previous/next Space on the active display |
 | Hold `ctrl + tab`, then press `shift + h/l` | Move the window to the previous/next Space |
@@ -117,7 +117,7 @@ the live configuration rather than being copied into the Nix store.
 | Ghostty | `config/ghostty/config` — Catppuccin Frappe, Monaspice Argon Nerd Font, translucent blurred background | Nix |
 | Karabiner-Elements | `config/karabiner/karabiner.json` | Official installer |
 | GitHub CLI | `config/gh-config.yml` | mise |
-| yabai | `config/yabai/yabairc` and `focus-space.sh` | Nix |
+| yabai | `config/yabai/yabairc`, `focus-window.sh`, and `focus-space.sh` | Nix |
 | skhd | `config/skhd/skhdrc` | Nix |
 | mise | `config/mise/config.toml` | Nix |
 | zsh | `zshrc` and `promptrc` | macOS, configured by Home Manager |
