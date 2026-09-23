@@ -45,7 +45,7 @@ HJKL is the shared directional vocabulary:
 | `ctrl + h/j/k/l` | Send left/down/up/right arrow keys globally |
 | `alt + h/j/k/l` | Focus a window, choosing the geometrically nearest window when crossing a display edge |
 | `shift + alt + h/j/k/l` | Swap/move a window, falling through to the next display at an edge |
-| Hold `ctrl + tab`, then press `h/l` | Focus the previous/next Space on the active display |
+| Hold `ctrl + tab`, then press `h/l` | Focus the previous/next Space using macOS's native desktop navigation |
 | Hold `ctrl + tab`, then press `shift + h/l` | Move the window to the previous/next Space |
 | `ctrl + mouse back/forward` | Focus the previous/next Space |
 | `alt + cmd + h/j/k/l` | Resize a window |

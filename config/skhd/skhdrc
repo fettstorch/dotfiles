@@ -10,12 +10,10 @@ shift + alt - j : yabai -m window --swap south 2>/dev/null || (yabai -m window -
 shift + alt - k : yabai -m window --swap north 2>/dev/null || (yabai -m window --display north && yabai -m display --focus north)
 shift + alt - l : yabai -m window --swap east 2>/dev/null || (yabai -m window --display east && yabai -m display --focus east)
 
-# Virtual desktop actions emitted by the Karabiner ctrl+tab layer.
-# Shift+h/l moves the window; h/l focuses the Space on the active display.
+# Window-moving actions emitted by the Karabiner ctrl+tab layer.
+# Plain h/l uses macOS's native Control-Arrow Space navigation directly.
 f16 : yabai -m window --space prev
 f17 : yabai -m window --space next
-f18 : /bin/sh "$HOME/.config/yabai/focus-space.sh" prev
-f19 : /bin/sh "$HOME/.config/yabai/focus-space.sh" next
 
 # Resize windows
 alt + cmd - h : yabai -m window --resize left:-40:0 2>/dev/null || yabai -m window --resize right:-40:0

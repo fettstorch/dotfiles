@@ -71,7 +71,12 @@
                                         "optional": ["caps_lock"]
                                     }
                                 },
-                                "to": [{ "key_code": "f18" }],
+                                "to": [
+                                    {
+                                        "key_code": "left_arrow",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
@@ -89,7 +94,12 @@
                                         "optional": ["caps_lock"]
                                     }
                                 },
-                                "to": [{ "key_code": "f19" }],
+                                "to": [
+                                    {
+                                        "key_code": "right_arrow",
+                                        "modifiers": ["left_control"]
+                                    }
+                                ],
                                 "type": "basic"
                             },
                             {
