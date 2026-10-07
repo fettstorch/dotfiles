@@ -228,20 +228,13 @@
                     }
                 ]
             },
+            "ignore_pointing_device_events_by_default": false,
             "devices": [
                 {
                     "identifiers": {
                         "device_address": "f7-6d-29-0d-5b-c4",
                         "is_keyboard": true,
                         "is_pointing_device": true
-                    },
-                    "ignore": false
-                },
-                {
-                    "identifiers": {
-                        "is_pointing_device": true,
-                        "product_id": 50504,
-                        "vendor_id": 1133
                     },
                     "ignore": false
                 }
