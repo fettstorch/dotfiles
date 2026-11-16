@@ -354,22 +354,49 @@ This flake currently targets Julian's Apple-silicon Mac. Forks should complete
 the changes in [Personalizing this setup](#personalizing-this-setup) before
 applying it.
 
+The steps are ordered so they can be executed as written on a Mac where
+**nothing is installed yet**—every tool used before nix-darwin takes over is
+bootstrapped through `nix run`/`nix shell`. Only macOS permission dialogs require
+a human.
+
+### 0. Prerequisites
+
+| Requirement | Detail |
+|-------------|--------|
+| Apple-silicon Mac | The flake pins `aarch64-darwin`; Intel is unsupported |
+| macOS 14 or newer | yabai, skhd, and Karabiner need a current WindowServer |
+| Admin account | `sudo` is required by `darwin-rebuild` |
+| Network access | Nix downloads the pinned inputs |
+| GitHub access | `fettstorch/dotfiles` is **private**—a token or an authenticated `gh` is mandatory |
+| Disk space | ~15 GB for the Nix store and development tools |
+
+Xcode Command Line Tools are the only system dependency; the Determinate Nix
+installer installs them when they are missing.
+
 ### 1. Install Determinate Nix
 
 ```bash
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install --no-confirm
 ```
 
-Restart the terminal when installation completes.
+`--no-confirm` makes the installer non-interactive. It adds its shell hooks to
+`/etc/zshrc`, so open a new terminal (or `exec zsh -l`) before continuing.
 
-### 2. Clone this repository
+### 2. Authenticate to GitHub and clone this repository
+
+The repository is private, so a plain `git clone` fails on a fresh machine. Use
+one throwaway shell that has both `gh` and `git`:
 
 ```bash
-nix run nixpkgs#git -- clone https://github.com/julian/dotfiles.git ~/dotfiles
+nix shell nixpkgs#gh nixpkgs#git
+gh auth login                 # device flow: browser code, HTTPS, keyring
+gh auth setup-git             # lets git reuse the gh credential helper
+git clone https://github.com/fettstorch/dotfiles.git ~/dotfiles
+exit
 ```
 
-`nix run nixpkgs#git` makes Git available before nix-darwin has established the
-system profile.
+`nix shell` makes both tools available before nix-darwin has established the
+system profile; nothing is installed permanently.
 
 ### 3. Apply the configuration
 
@@ -381,8 +408,11 @@ sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake .#Julians-MacBoo
 This installs the Nix-managed packages and Ghostty, enables yabai and skhd,
 links the managed configuration, and runs `mise install`.
 
-Restart the terminal when activation completes.
+Restart the terminal when activation completes. `nixr` is available from then on.
 
+> The flake attribute `Julians-MacBook-Pro` is a fixed name, not the machine's
+> hostname—the command works on any host. Do not rename it to match a new Mac.
+>
 > On a machine that already has a manually installed `/Applications/Ghostty.app`,
 > macOS may temporarily show it alongside `/Applications/Nix Apps/Ghostty.app`.
 > Confirm that the Nix-managed application works before manually removing the
@@ -397,23 +427,72 @@ native Nix package and nix-darwin service currently lag current macOS support.
 Home Manager already provides the tracked configuration at
 `~/.config/karabiner/karabiner.json`.
 
-Launch Karabiner, make sure yabai and skhd are running, and complete any macOS
-permission or system extension prompts they require.
+### 5. Grant macOS permissions and set the window prerequisites
 
-### 5. Authenticate with GitHub
+Nothing here can be scripted; macOS requires a human click. Without these the
+window-management layer silently does nothing.
+
+| App / setting | Where | Needed for |
+|---------------|-------|------------|
+| yabai | Privacy & Security → Accessibility | Moving and tiling windows |
+| skhd | Privacy & Security → Accessibility | Triggering skhd hotkeys |
+| skhd | Privacy & Security → Input Monitoring | Reading raw key events |
+| Karabiner-Elements | Privacy & Security → Input Monitoring | Remapping `ctrl + h/j/k/l` |
+| Karabiner Virtual HID Device | Privacy & Security → allow the system extension, then reboot | Injected key events |
+| Desktop & Dock → Mission Control | Disable **Automatically rearrange Spaces based on most recent use** | Stable Space numbers for yabai |
+| Desktop & Dock → Mission Control | Disable **When switching to an application, switch to a Space with open windows** | Focus follows the window, not the app |
+
+Then confirm the services run:
 
 ```bash
-gh auth login
+launchctl start org.nixos.yabai
+launchctl start org.nixos.skhd
 ```
 
-### 6. Add optional machine-local settings
+### 6. Restore machine-local secrets
 
-Create `~/.zshrc.local` for API keys, workplace-specific environment variables,
-and anything else that should not be tracked:
+The repository contains no credentials by design. Everything private lives in
+files that must be restored from the backup drive:
+
+| Path | Contents |
+|------|----------|
+| `~/.zshrc.local` | `LOTUM_GITHUB_TOKEN`, `FIGMA_ACCESS_TOKEN`, `PATH` extras; created by the user, not by Home Manager |
+| `~/.omp/agent/config.yml`, `~/.omp/agent/agent.db` | Agent configuration including model API keys (the DeepSeek key) |
+| `~/.config/gh/hosts.yml` | GitHub hosts file (the token itself stays in the login keychain) |
+| `~/.config/octo/token.json`, `~/.config/ingamenews/credentials.json` | Lotum service tokens |
+| `~/.npmrc`, `~/.docker/config.json` | Registry and container credentials |
+| `~/.config/gcloud/application_default_credentials.json` | Google Cloud ADC |
+| `~/.kube/config` | Cluster credentials |
+
+Re-authenticating is often cleaner than restoring: `gh auth login`,
+`gcloud auth application-default login`, and a fresh 1Password sign-in cover
+most of the list. Secrets that live only in the login keychain or 1Password
+cannot be copied by any file backup.
+
+### 7. Verify the installation
 
 ```bash
-touch ~/.zshrc.local
+nix --version                        # Determinate Nix
+darwin-rebuild --version             # nix-darwin applied
+mise doctor                          # runtimes provisioned
+node -v && bun -v && python -V
+gh auth status
+yabai -m query --spaces              # JSON when Accessibility is granted
+skhd --version
+nvim --headless "+Lazy! sync" +qa    # installs plugins; rerun once if it fails
 ```
+
+Open a Ghostty window and check that `ctrl + h/j/k/l` sends arrow keys, that a
+second window tiles, and that the prompt uses the Mononoki font. Any failure
+points at a missing permission from step 5.
+
+### What this does not install
+
+Nix manages the baseline only. These were installed manually and must be
+reinstalled by hand: 1Password, Bitwarden, Arc, Zen, Chrome, Firefox, Slack,
+Discord, Telegram, Dropbox, Figma, Cursor, VS Code, Zed, JetBrains Toolbox,
+Xcode, OrbStack, Ollama, OBS, Blender, GIMP, Aseprite, Steam, and the App Store
+apps. Karabiner-Elements is covered in step 4.
 
 ## Personalizing this setup
 
