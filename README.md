@@ -449,25 +449,35 @@ launchctl start org.nixos.yabai
 launchctl start org.nixos.skhd
 ```
 
-### 6. Restore machine-local secrets
+### 6. Restore the model API key and editor settings
 
-The repository contains no credentials by design. Everything private lives in
-files that must be restored from the backup drive:
+The repository contains no credentials by design. Almost everything is
+re-issued by its provider on a fresh machine, so there is nothing to copy:
+
+| Credential | How it comes back |
+|------------|-------------------|
+| GitHub (`gh`, git push) | `gh auth login` |
+| Google Cloud | `gcloud auth login` / `application-default login` |
+| Registry tokens (`~/.npmrc`, Docker) | Re-run `npm login`, `docker login` |
+| Work services (Octo, InGameNews, cluster configs) | Issued by the employer; never store them on personal hardware |
+| Keychain and 1Password items | Sign in to 1Password |
+
+Only two things come from the backup drive:
 
 | Path | Contents |
 |------|----------|
-| `~/.zshrc.local` | `LOTUM_GITHUB_TOKEN`, `FIGMA_ACCESS_TOKEN`, `PATH` extras; created by the user, not by Home Manager |
-| `~/.omp/agent/config.yml`, `~/.omp/agent/agent.db` | Agent configuration including model API keys (the DeepSeek key) |
-| `~/.config/gh/hosts.yml` | GitHub hosts file (the token itself stays in the login keychain) |
-| `~/.config/octo/token.json`, `~/.config/ingamenews/credentials.json` | Lotum service tokens |
-| `~/.npmrc`, `~/.docker/config.json` | Registry and container credentials |
-| `~/.config/gcloud/application_default_credentials.json` | Google Cloud ADC |
-| `~/.kube/config` | Cluster credentials |
+| `~/deepseek-api-key.txt` | The DeepSeek model key used by the agent |
+| `~/.config/zed/` | Editor settings and keymaps; no repo behind them |
 
-Re-authenticating is often cleaner than restoring: `gh auth login`,
-`gcloud auth application-default login`, and a fresh 1Password sign-in cover
-most of the list. Secrets that live only in the login keychain or 1Password
-cannot be copied by any file backup.
+`~/backup-private.sh` copies exactly these two to
+`/Volumes/juliansEx/backup/private`. After restoring, re-apply the mode:
+
+```bash
+chmod 600 ~/deepseek-api-key.txt
+```
+
+Secrets that only exist in the login keychain or 1Password cannot be copied by
+any file backup.
 
 ### 7. Verify the installation
 
