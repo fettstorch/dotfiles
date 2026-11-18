@@ -35,3 +35,4 @@ yabai -m rule --add app="GIMP" manage=off grid=6:6:1:1:4:4
 yabai -m rule --add app="[mM][gG][bB][aA]" manage=off grid=6:6:1:1:4:4
 yabai -m rule --add app="[Mm]inecraft" manage=off grid=6:6:1:1:4:4
 yabai -m rule --add app="^[Jj]ava$" title="[Mm]inecraft" manage=off grid=6:6:1:1:4:4
+yabai -m rule --add app="Bitwarden" manage=off grid=6:6:1:1:4:4
