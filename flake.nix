@@ -81,7 +81,7 @@
       # PATH, so this mirrors the shell base + prepends the mise shims. Takes effect
       # after a reboot.
       system.activationScripts.postActivation.text = ''
-        launchctl config user path "/Users/julian/.local/share/mise/shims:/opt/homebrew/bin:/run/current-system/sw/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin"
+        launchctl config user path "/Users/fettstorch/.local/share/mise/shims:/opt/homebrew/bin:/run/current-system/sw/bin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin"
       '';
 
       # Enable sudo with Touch ID
@@ -98,11 +98,11 @@
       services.yabai.enable = true;
       services.skhd.enable = true;
 
-      system.primaryUser = "julian";
+      system.primaryUser = "fettstorch";
 
-      users.users.julian = {
-        name = "julian";
-        home = "/Users/julian";
+      users.users.fettstorch = {
+        name = "fettstorch";
+        home = "/Users/fettstorch";
       };
     };
   in
@@ -114,23 +114,23 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.julian = { pkgs, config, lib, ... }: {
+          home-manager.users.fettstorch = { pkgs, config, lib, ... }: {
             home.stateVersion = "24.11";
             programs.home-manager.enable = true;
 
             home.file.".hushlogin".text = "";
-            home.file.".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/zshrc";
-            home.file.".promptrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/promptrc";
-            home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/vimrc";
-            home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/nvim";
-            home.file.".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/ghostty";
-            home.file.".config/karabiner/karabiner.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/karabiner/karabiner.json";
-            home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/gh-config.yml";
-            home.file.".config/yabai/yabairc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/yabairc";
-            home.file.".config/yabai/focus-window.sh".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/focus-window.sh";
-            home.file.".config/yabai/focus-space.sh".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/yabai/focus-space.sh";
-            home.file.".config/skhd/skhdrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/skhd/skhdrc";
-            home.file.".config/mise/config.toml".source = config.lib.file.mkOutOfStoreSymlink "/Users/julian/dotfiles/config/mise/config.toml";
+            home.file.".zshrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/zshrc";
+            home.file.".promptrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/promptrc";
+            home.file.".vimrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/vimrc";
+            home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/nvim";
+            home.file.".config/ghostty".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/ghostty";
+            home.file.".config/karabiner/karabiner.json".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/karabiner/karabiner.json";
+            home.file.".config/gh/config.yml".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/gh-config.yml";
+            home.file.".config/yabai/yabairc".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/yabai/yabairc";
+            home.file.".config/yabai/focus-window.sh".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/yabai/focus-window.sh";
+            home.file.".config/yabai/focus-space.sh".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/yabai/focus-space.sh";
+            home.file.".config/skhd/skhdrc".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/skhd/skhdrc";
+            home.file.".config/mise/config.toml".source = config.lib.file.mkOutOfStoreSymlink "/Users/fettstorch/dotfiles/config/mise/config.toml";
 
             home.activation.miseInstall = lib.hm.dag.entryAfter ["writeBoundary"] ''
               ${pkgs.mise}/bin/mise install

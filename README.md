@@ -510,7 +510,7 @@ This is a personal configuration rather than a generic multi-user flake. Before
 using it for another machine or account, review:
 
 - `Julians-MacBook-Pro`, the nix-darwin configuration name and `nixr` target.
-- The `julian` username and `/Users/julian` paths in `flake.nix`.
+- The `fettstorch` username and `/Users/fettstorch` paths in `flake.nix`.
 - `aarch64-darwin`, if the target is not an Apple-silicon Mac.
 - Device identifiers in `config/karabiner/karabiner.json`.
 - Application exceptions and preferred window placement in
