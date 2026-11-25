@@ -21,8 +21,6 @@ alias yabair='launchctl stop org.nixos.yabai && launchctl start org.nixos.yabai'
 
 eval "$(mise activate zsh)"
 
-export CLOUDSDK_PYTHON="$(mise which python)"
-
 # machine-local secrets (not tracked in git)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 

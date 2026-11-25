@@ -103,7 +103,6 @@ versions without changing the machine-wide configuration.
 | Bun | latest |
 | Python | 3.11 |
 | GitHub CLI (`gh`) | latest |
-| Google Cloud SDK (`gcloud`) | latest |
 | Supabase CLI | latest |
 | `github:can1357/oh-my-pi` | latest |
 
@@ -457,7 +456,6 @@ re-issued by its provider on a fresh machine, so there is nothing to copy:
 | Credential | How it comes back |
 |------------|-------------------|
 | GitHub (`gh`, git push) | `gh auth login` |
-| Google Cloud | `gcloud auth login` / `application-default login` |
 | Registry tokens (`~/.npmrc`, Docker) | Re-run `npm login`, `docker login` |
 | Work services (Octo, InGameNews, cluster configs) | Issued by the employer; never store them on personal hardware |
 | Keychain and 1Password items | Sign in to 1Password |

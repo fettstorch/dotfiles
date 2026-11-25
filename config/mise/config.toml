@@ -1,6 +1,5 @@
 [tools]
 bun = "latest"
-gcloud = "latest"
 gh = "latest"
 "github:can1357/oh-my-pi" = "latest"
 node = "lts"
