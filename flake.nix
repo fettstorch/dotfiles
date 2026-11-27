@@ -28,6 +28,9 @@
 
         pkgs.mise
 
+        # antfu's package-manager CLI (auto-detects npm/pnpm/yarn/bun).
+        pkgs.ni
+
         # Language servers for Neovim (installed via Nix, not Mason).
         pkgs.typescript-language-server
         pkgs.nixd
