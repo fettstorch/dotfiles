@@ -1,7 +1,10 @@
 [tools]
+"aqua:koyeb/koyeb-cli" = "5.13.0"
 bun = "latest"
+"npm:cf" = "1.0.0-rc.7"
 gh = "latest"
 "github:can1357/oh-my-pi" = "latest"
 node = "lts"
 python = "3.11"
 supabase = "latest"
+"github:bluesky-social/goat" = "0.2.10"
