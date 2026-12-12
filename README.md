@@ -457,7 +457,7 @@ re-issued by its provider on a fresh machine, so there is nothing to copy:
 |------------|-------------------|
 | GitHub (`gh`, git push) | `gh auth login` |
 | Registry tokens (`~/.npmrc`, Docker) | Re-run `npm login`, `docker login` |
-| Work services (Octo, InGameNews, cluster configs) | Issued by the employer; never store them on personal hardware |
+| Work services | Issued by the employer; never store them on personal hardware |
 | Keychain and 1Password items | Sign in to 1Password |
 
 Only two things come from the backup drive:
